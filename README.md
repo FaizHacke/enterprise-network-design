@@ -26,3 +26,9 @@ Each core uses Gi0/2 toward WAN. Attach 10.10.10.50/24 to access Gi0/3 and 10.10
 4. A remote failure with line protocol still up will escape this tracker. Compare the OSPF table with HSRP state before attributing a black hole to STP.
 
 Run `python3 check.py` for static priority and alignment checks. Timers, actual packet loss and IOS feature support require simulation.
+
+## Independent labs
+
+Run each exercise from its own directory with its own topology.
+
+- [Linux source-based routing and asymmetric paths](linux-network-administration/)
