@@ -32,3 +32,4 @@ Run `python3 check.py` for static priority and alignment checks. Timers, actual 
 Run each exercise from its own directory with its own topology.
 
 - [Linux source-based routing and asymmetric paths](linux-network-administration/)
+- [Cisco ASA three-zone firewall and NAT](cisco-firewall-configuration/)

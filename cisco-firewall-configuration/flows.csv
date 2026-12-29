@@ -1,0 +1,9 @@
+ingress,source,destination,port,expected
+outside,198.51.100.8,192.0.2.10,443,ALLOW
+outside,198.51.100.8,192.0.2.10,80,DROP
+inside,10.10.0.50,10.20.0.10,443,ALLOW
+inside,10.10.0.50,10.20.0.11,443,DROP
+inside,10.10.0.50,198.51.100.8,443,ALLOW
+inside,10.10.0.50,198.51.100.8,22,DROP
+dmz,10.20.0.10,10.10.0.50,443,DROP
+dmz,10.20.0.10,198.51.100.8,443,DROP
