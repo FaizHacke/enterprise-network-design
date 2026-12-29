@@ -25,7 +25,7 @@ Each core uses Gi0/2 toward WAN. Attach 10.10.10.50/24 to access Gi0/3 and 10.10
 3. Restore with `no shutdown`. Verify preemption and both return paths. Repeat with the access switch Gi0/1 disconnected to isolate STP recovery from WAN tracking.
 4. A remote failure with line protocol still up will escape this tracker. Compare the OSPF table with HSRP state before attributing a black hole to STP.
 
-Run `python3 check.py` for static priority and alignment checks. Timers, actual packet loss and IOS feature support require simulation.
+Run `python3 check.py` for static priority, gateway identity, preemption, trunk and uplink tracking checks. Timers, actual packet loss and IOS feature support require simulation.
 
 ## Independent labs
 
@@ -33,3 +33,13 @@ Run each exercise from its own directory with its own topology.
 
 - [Linux source-based routing and asymmetric paths](linux-network-administration/)
 - [Cisco ASA three-zone firewall and NAT](cisco-firewall-configuration/)
+
+## Recheck all three labs from the repository root
+
+```sh
+python3 check.py
+(cd linux-network-administration && bash -n lab.sh && python3 check.py)
+(cd cisco-firewall-configuration && python3 check.py)
+```
+
+The Linux check inspects script text without changing the network. The ASA checker evaluates a limited ACL model and prints simulator commands. Keep live observations separate from these offline results.
